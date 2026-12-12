@@ -136,7 +136,7 @@ export async function audit(repo, config, { rules = RULES, only = null } = {}) {
   for (const f of findings) counts[f.severity]++;
 
   const notes = [];
-  if (repo.unavailable.api) notes.push(`GitHub-side checks skipped: ${repo.unavailable.api}.`);
+  if (repo.unavailable.api) notes.push(`GitHub-side checks skipped: ${repo.unavailable.api.replace(/\.$/, '')}.`);
   if (repo.unavailable.files) notes.push(repo.unavailable.files);
 
   return {

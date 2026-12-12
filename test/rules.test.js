@@ -7,7 +7,7 @@ import path from 'node:path';
 import { RULES } from '../src/rules/index.js';
 import { audit } from '../src/audit.js';
 import { defaultConfig } from '../src/config.js';
-import { repoFor, readFixture, GOOD_FACTS, BAD_FACTS, FIXTURES } from './helpers.js';
+import { repoFor, readFixture, fakeFetch, GOOD_FACTS, BAD_FACTS, FIXTURES } from './helpers.js';
 
 const longReadme = { 'README.md': readFileSync(path.join(FIXTURES, 'long-readme.md'), 'utf8') };
 const python = readFixture('python');
@@ -73,7 +73,7 @@ const CASES = {
   'dist/action-metadata': { pass: [GOOD], fail: [BAD], skip: [['minimal', {}]] },
   'dist/action-branding': { pass: [GOOD], fail: [BAD] },
   'dist/action-runtime': { pass: [GOOD], fail: [BAD] },
-  'dist/action-name-available': { pass: [GOOD], fail: [BAD] },
+  'dist/action-name-available': { pass: [GOOD], fail: [BAD, ['good', { ...GOOD_FACTS, marketplace: { 'goodtool widget check': { exists: false, sameRepo: false, accountTaken: true } } }]] },
   'dist/plugin-manifest': { pass: [GOOD], fail: [BAD] },
   'dist/plugin-metadata': { pass: [GOOD], fail: [BAD] },
   'dist/plugin-marketplace': { pass: [GOOD], fail: [BAD] },
@@ -176,4 +176,20 @@ test('severity overrides and "off" in config apply', async () => {
   const result = await audit(repoFor('minimal', {}), cfg);
   assert.equal(result.rules.find((r) => r.id === 'readme/install').status, 'off');
   assert.equal(result.rules.find((r) => r.id === 'readme/badges').severity, 'error');
+});
+
+test('broken-links: own GitHub and registry pages that are not live yet are notes, not errors', async () => {
+  const files = {
+    'README.md': '# goodtool\n\nGoodtool checks your widgets before you ship them.\n\n[CI](https://github.com/acme/goodtool/actions) [npm](https://www.npmjs.com/package/goodtool) [other](https://docs.figurehead.dev/missing)\n',
+    'package.json': '{"name":"goodtool"}'
+  };
+  const routes = { 'https://github.com/acme/goodtool': 404, 'https://www.npmjs.com/package/goodtool': 404, 'https://docs.figurehead.dev/missing': 404 };
+  const prelaunch = await audit(repoFor(files, { slug: GOOD_FACTS.slug, fetch: fakeFetch(routes), checkLinks: true }), defaultConfig(), { rules: RULES.filter((r) => r.id === 'readme/broken-links') });
+  const r1 = prelaunch.rules[0];
+  assert.deepEqual(r1.findings.map((f) => f.message), ['https://docs.figurehead.dev/missing is broken (404).']);
+  assert.match(r1.notes.join(' '), /2 link\(s\) to this project's own/);
+  const launched = await audit(repoFor(files, { ...GOOD_FACTS, fetch: fakeFetch(routes), checkLinks: true }), defaultConfig(), { rules: RULES.filter((r) => r.id === 'readme/broken-links') });
+  const msgs = launched.rules[0].findings.map((f) => f.message).join('\n');
+  assert.match(msgs, /github\.com\/acme\/goodtool\/actions is broken/, 'a public repo with a dead own link is reported');
+  assert.doesNotMatch(msgs, /npmjs/, 'an unpublished package page is still expected');
 });

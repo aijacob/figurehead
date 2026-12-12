@@ -392,7 +392,7 @@ Fix: Set runs.using to node20 or node24, or use a composite action.
 
 **Action name is free on the Marketplace.** Severity: `warning`.
 
-Why it matters: Marketplace names are unique; publishing fails if another action already uses the name.
+Why it matters: Marketplace names are unique and may not match another GitHub user or organization; publishing fails otherwise.
 
 Fix: Pick a more specific name in action.yml, for example "<tool> repo audit".
 

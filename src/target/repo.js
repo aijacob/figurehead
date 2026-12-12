@@ -293,7 +293,7 @@ export class Repo {
   /**
    * Is a GitHub Marketplace action listing already using this name?
    * @param {string} name
-   * @returns {Promise<{ exists: boolean, sameRepo: boolean, url: string }|null>}
+   * @returns {Promise<{ exists: boolean, sameRepo: boolean, accountTaken?: boolean, url: string }|null>}
    */
   marketplaceListing(name) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -305,11 +305,18 @@ export class Repo {
       }
       try {
         const res = await this.fetch(url, { headers: { accept: 'text/html' }, redirect: 'follow' });
-        if (res.status === 404) return { exists: false, sameRepo: false, url };
+        // GitHub also refuses a Marketplace name that matches another user or organization.
+        const ownerName = this.slug?.owner.toLowerCase();
+        let accountTaken = false;
+        if (slug !== ownerName) {
+          const acct = await this.fetch(`https://github.com/${slug}`, { headers: { accept: 'text/html' }, redirect: 'manual' });
+          accountTaken = acct.status === 200;
+        }
+        if (res.status === 404) return { exists: false, sameRepo: false, accountTaken, url };
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const html = await res.text();
         const sameRepo = this.slug ? new RegExp(`/${escapeRe(this.slug.owner)}/${escapeRe(this.slug.repo)}["/?#]`, 'i').test(html) : false;
-        return { exists: true, sameRepo, url };
+        return { exists: true, sameRepo, accountTaken, url };
       } catch (err) {
         this.unavailable.marketplace = `could not reach the Marketplace (${/** @type {Error} */ (err).message})`;
         return null;

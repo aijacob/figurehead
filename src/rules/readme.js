@@ -253,13 +253,19 @@ export const readmeRules = [
       const urls = [...external.keys()].filter((u) => ctx.repo.canCheckUrl(u));
       if (external.size && !ctx.repo.checkLinks) notes.push(`${external.size} external link(s) not checked (link checking is off).`);
       const results = await mapLimit(urls, 8, (u) => ctx.repo.checkUrl(u));
+      const own = await ownPages(ctx);
       let unverified = 0;
+      let notLive = 0;
       for (const res of results) {
         const lines = /** @type {number[]} */ (external.get(res.url));
         if (res.broken) {
-          out.push({ message: `${res.url} is broken (${res.status ?? res.error}).`, file: r.path, line: lines[0] });
+          // Links to this project's own pages 404 until it launches; that is expected.
+          const kind = own(res.url);
+          if (kind === 'registry' || (kind === 'github' && !(await ctx.repo.meta()))) notLive++;
+          else out.push({ message: `${res.url} is broken (${res.status ?? res.error}).`, file: r.path, line: lines[0] });
         } else if (!res.ok) unverified++;
       }
+      if (notLive) notes.push(`${notLive} link(s) to this project's own GitHub, registry or Marketplace pages are not live yet (expected before launch); not counted.`);
       if (unverified) notes.push(`${unverified} external link(s) could not be verified (blocked, rate limited or timed out).`);
       if (urls.length) notes.push(`Checked ${urls.length} external URL(s).`);
       return { findings: out, notes };
@@ -361,4 +367,34 @@ function firstContentLines(md, limit) {
     out.push({ line: lineNo, kind: /^#{2,6}\s/.test(raw) ? 'other' : 'text', words });
   }
   return out;
+}
+
+/**
+ * Classify a URL as one of this project's own pages: its GitHub repo, or its
+ * npm, PyPI or Marketplace listing.
+ * @param {import('./types.js').RuleContext} ctx
+ * @returns {Promise<(url: string) => 'github'|'registry'|null>}
+ */
+async function ownPages(ctx) {
+  const slug = ctx.repo.slug;
+  const pkg = await ctx.pkg();
+  const name = typeof pkg?.data?.name === 'string' ? pkg.data.name : '';
+  let actionSlug = '';
+  for (const f of ['action.yml', 'action.yaml']) {
+    if (!ctx.repo.hasFile(f)) continue;
+    const m = ((await ctx.repo.read(f)) || '').match(/^name:\s*['"]?(.+?)['"]?\s*$/m);
+    if (m) actionSlug = m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const gh = slug ? new RegExp(`^https?://(www\\.)?(github\\.com|raw\\.githubusercontent\\.com)/${esc(slug.owner)}/${esc(slug.repo)}([/#?]|$)|^https?://${esc(slug.owner)}\\.github\\.io/${esc(slug.repo)}([/#?]|$)`, 'i') : null;
+  const registry = [
+    name && pkg?.kind === 'npm' ? new RegExp(`^https?://(www\\.)?npmjs\\.(com|org)/package/${esc(name)}([/#?]|$)`, 'i') : null,
+    name && pkg?.kind === 'python' ? new RegExp(`^https?://pypi\\.org/project/${esc(name)}([/#?]|$)`, 'i') : null,
+    actionSlug ? new RegExp(`^https?://github\\.com/marketplace/actions/${esc(actionSlug)}([/#?]|$)`, 'i') : null
+  ].filter(Boolean);
+  return (url) => {
+    if (registry.some((re) => re.test(url))) return 'registry';
+    if (gh && gh.test(url)) return 'github';
+    return null;
+  };
 }

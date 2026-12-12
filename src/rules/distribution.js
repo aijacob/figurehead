@@ -110,15 +110,18 @@ export const distributionRules = [
     category: 'distribution',
     severity: 'warning',
     title: 'Action name is free on the Marketplace',
-    why: 'Marketplace names are unique; publishing fails if another action already uses the name.',
+    why: 'Marketplace names are unique and may not match another GitHub user or organization; publishing fails otherwise.',
     fix: 'Pick a more specific name in action.yml, for example "<tool> repo audit".',
     async check(ctx) {
       const a = await actionFile(ctx);
       if (!a?.data?.name) return { skip: 'no action name' };
       const res = await ctx.repo.marketplaceListing(String(a.data.name));
       if (!res) return { skip: ctx.repo.why('marketplace') };
-      if (!res.exists || res.sameRepo) return [];
-      return [{ message: `"${a.data.name}" is already listed on the Marketplace (${res.url}).`, file: a.path }];
+      /** @type {Finding[]} */
+      const out = [];
+      if (res.exists && !res.sameRepo) out.push({ message: `"${a.data.name}" is already listed on the Marketplace (${res.url}).`, file: a.path });
+      if (res.accountTaken && !res.sameRepo) out.push({ message: `"${a.data.name}" matches an existing GitHub user or organization, which the Marketplace does not allow.`, file: a.path });
+      return out;
     }
   },
   {

@@ -71,7 +71,17 @@ export function formatText(result, { color = false, verbose = false, base = null
   if (verbose && skipped.length) {
     lines.push('');
     lines.push(c.bold('Not checked'));
-    for (const r of skipped) lines.push(`  ${c.gray('-')} ${r.id}: ${c.dim(r.reason || '')}`);
+    // Group rules that share a reason so a long API error prints once.
+    const byReason = new Map();
+    for (const r of skipped) {
+      const reason = r.reason || '';
+      if (!byReason.has(reason)) byReason.set(reason, []);
+      byReason.get(reason).push(r.id);
+    }
+    for (const [reason, ids] of byReason) {
+      lines.push(`  ${c.gray('-')} ${ids.join(', ')}`);
+      lines.push(`    ${c.dim(reason)}`);
+    }
   } else if (skipped.some((r) => r.status === 'error')) {
     lines.push('');
     lines.push(c.bold('Check errors'));
