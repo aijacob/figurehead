@@ -1,0 +1,6 @@
+{
+  "name": "goodtool",
+  "description": "Marketplace for goodtool.",
+  "owner": { "name": "Acme Tools" },
+  "plugins": [{ "name": "goodtool", "source": "./", "description": "Widget checks." }]
+}

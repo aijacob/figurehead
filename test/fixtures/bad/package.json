@@ -1,0 +1,6 @@
+{
+  "name": "",
+  "version": "0.0.1",
+  "license": "Apache-2.0",
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0" }
+}

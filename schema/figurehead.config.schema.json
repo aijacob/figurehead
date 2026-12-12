@@ -1,0 +1,760 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/aijacob/figurehead/main/schema/figurehead.config.schema.json",
+  "title": "figurehead config",
+  "description": "Configuration for figurehead, the launch-readiness audit for GitHub repos. Put it in figurehead.config.json at the project root. CLI flags override it.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "object",
+      "description": "Override the severity of a rule or turn it off.",
+      "additionalProperties": false,
+      "properties": {
+        "readme/exists": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Repository has a README. Default: error."
+        },
+        "readme/title-pitch": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Title and one-line pitch in the first 3 lines. Default: error."
+        },
+        "readme/install": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "README shows an install command. Default: error."
+        },
+        "readme/quick-start": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Quick start fits on one screen. Default: warning."
+        },
+        "readme/usage-output": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "At least one usage example with real output. Default: warning."
+        },
+        "readme/demo-image": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "README has a demo image or GIF. Default: warning."
+        },
+        "readme/badges": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "README has status badges. Default: warning."
+        },
+        "readme/heading-order": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Headings are in order. Default: warning."
+        },
+        "readme/toc": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Long README has a table of contents. Default: warning."
+        },
+        "readme/broken-links": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "No broken links or images. Default: error."
+        },
+        "readme/npm-relative-images": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Images will render on the package registry page. Default: warning."
+        },
+        "readme/placeholders": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "No placeholder text. Default: error."
+        },
+        "readme/license-section": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "README has a license section. Default: warning."
+        },
+        "metadata/description": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Repo description is set. Default: error."
+        },
+        "metadata/description-length": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Repo description is short enough. Default: warning."
+        },
+        "metadata/homepage": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Repo homepage URL is set. Default: warning."
+        },
+        "metadata/topics": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Repo has 5 to 20 topics. Default: warning."
+        },
+        "metadata/social-preview": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Custom social preview image. Default: warning."
+        },
+        "metadata/issues-enabled": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Issues are enabled. Default: warning."
+        },
+        "community/license": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "LICENSE that GitHub recognizes. Default: error."
+        },
+        "community/contributing": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "CONTRIBUTING guide. Default: warning."
+        },
+        "community/code-of-conduct": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Code of conduct. Default: warning."
+        },
+        "community/security": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Security policy. Default: warning."
+        },
+        "community/issue-templates": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Issue templates. Default: warning."
+        },
+        "community/pr-template": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Pull request template. Default: warning."
+        },
+        "community/changelog": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "CHANGELOG file. Default: warning."
+        },
+        "releases/exists": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "At least one GitHub release. Default: warning."
+        },
+        "releases/semver-tags": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Release tags follow semver. Default: warning."
+        },
+        "releases/notes": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Releases have notes. Default: warning."
+        },
+        "releases/fresh": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Latest release is not far behind the default branch. Default: warning."
+        },
+        "package/name": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package has a name. Default: error."
+        },
+        "package/description": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package has a description. Default: warning."
+        },
+        "package/keywords": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package has keywords. Default: warning."
+        },
+        "package/license": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package license matches LICENSE. Default: error."
+        },
+        "package/repository": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package links to its repository. Default: warning."
+        },
+        "package/bugs": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package links to the issue tracker. Default: warning."
+        },
+        "package/homepage": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package has a homepage. Default: warning."
+        },
+        "package/entry": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package declares what it exposes. Default: error."
+        },
+        "package/files": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Package limits what it publishes. Default: warning."
+        },
+        "package/tarball": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Tarball contents are clean and small. Default: warning."
+        },
+        "dist/action-metadata": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "action.yml has name, description and runs. Default: error."
+        },
+        "dist/action-branding": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "action.yml has branding. Default: warning."
+        },
+        "dist/action-runtime": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Action uses a supported runtime. Default: warning."
+        },
+        "dist/action-name-available": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Action name is free on the Marketplace. Default: warning."
+        },
+        "dist/plugin-manifest": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Claude Code plugin.json is valid. Default: error."
+        },
+        "dist/plugin-metadata": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Plugin manifest has listing metadata. Default: warning."
+        },
+        "dist/plugin-marketplace": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Plugin marketplace.json is valid. Default: error."
+        },
+        "dist/plugin-bin-dir": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Plugin root has no top-level bin/ directory. Default: warning."
+        },
+        "dist/skill-frontmatter": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "SKILL.md frontmatter is valid. Default: error."
+        },
+        "dist/skill-description-length": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Skill description is concise. Default: warning."
+        },
+        "dist/skill-references": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Files a skill references exist. Default: error."
+        },
+        "dist/mcp-manifest": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "MCP server has a manifest. Default: warning."
+        },
+        "dist/mcp-tools-documented": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "MCP tools are documented in the README. Default: warning."
+        },
+        "ci/workflow": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "A CI workflow exists. Default: error."
+        },
+        "ci/badge-target": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "README CI badge points to a real workflow. Default: error."
+        },
+        "ci/last-run": {
+          "enum": [
+            "off",
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "Last CI run on the default branch passed. Default: error."
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "description": "Category weights for the overall score.",
+      "additionalProperties": false,
+      "properties": {
+        "readme": {
+          "type": "number",
+          "minimum": 0,
+          "default": 30,
+          "description": "README weight"
+        },
+        "metadata": {
+          "type": "number",
+          "minimum": 0,
+          "default": 15,
+          "description": "Repo metadata weight"
+        },
+        "community": {
+          "type": "number",
+          "minimum": 0,
+          "default": 15,
+          "description": "Community files weight"
+        },
+        "releases": {
+          "type": "number",
+          "minimum": 0,
+          "default": 10,
+          "description": "Releases weight"
+        },
+        "package": {
+          "type": "number",
+          "minimum": 0,
+          "default": 10,
+          "description": "Package manifest weight"
+        },
+        "distribution": {
+          "type": "number",
+          "minimum": 0,
+          "default": 10,
+          "description": "Distribution weight"
+        },
+        "ci": {
+          "type": "number",
+          "minimum": 0,
+          "default": 10,
+          "description": "CI health weight"
+        }
+      }
+    },
+    "failOn": {
+      "enum": [
+        "error",
+        "warning",
+        "info",
+        "none"
+      ],
+      "default": "error",
+      "description": "Exit with code 1 when any finding has this severity or higher."
+    },
+    "minScore": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Exit with code 1 when the overall score is below this.",
+      "maximum": 100
+    },
+    "offline": {
+      "type": "boolean",
+      "default": false,
+      "description": "Make no network requests at all."
+    },
+    "checkLinks": {
+      "type": "boolean",
+      "default": true,
+      "description": "Check external README links over HTTP."
+    },
+    "ignoreLinks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Regular expressions for links to skip."
+    },
+    "readme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tocThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "default": 300,
+          "description": "README line count above which a table of contents is expected."
+        },
+        "quickStartMaxLines": {
+          "type": "number",
+          "minimum": 0,
+          "default": 40,
+          "description": "Maximum non-blank lines in the quick start section."
+        }
+      }
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxLength": {
+          "type": "number",
+          "minimum": 0,
+          "default": 120,
+          "description": "Maximum repo description length."
+        }
+      }
+    },
+    "topics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 0,
+          "default": 5,
+          "description": "Minimum topics."
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0,
+          "default": 20,
+          "description": "Maximum topics."
+        }
+      }
+    },
+    "releases": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxCommitsBehind": {
+          "type": "number",
+          "minimum": 0,
+          "default": 50,
+          "description": "Commits the default branch may be ahead of the latest release."
+        },
+        "maxDaysBehind": {
+          "type": "number",
+          "minimum": 0,
+          "default": 90,
+          "description": "Days the default branch may be ahead of the latest release."
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxTarballBytes": {
+          "type": "number",
+          "minimum": 0,
+          "default": 5242880,
+          "description": "Largest acceptable npm tarball in bytes."
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxDescription": {
+          "type": "number",
+          "minimum": 0,
+          "default": 200,
+          "description": "Recommended maximum SKILL.md description length."
+        }
+      }
+    },
+    "fix": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Values used by figurehead fix.",
+      "properties": {
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "default": "#1f6feb",
+          "description": "Accent color for the social preview image."
+        },
+        "pitch": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "One-line pitch for the social preview. Defaults to the package description."
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Name used in generated files. Defaults to the package author, then git user.name."
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Contact email for generated files. Defaults to the package author email, then git user.email."
+        },
+        "securityContact": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Email for SECURITY.md. Defaults to email."
+        },
+        "badges": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ci",
+              "npm",
+              "pypi",
+              "license",
+              "marketplace",
+              "downloads"
+            ]
+          },
+          "default": [
+            "ci",
+            "npm",
+            "pypi",
+            "marketplace",
+            "license"
+          ],
+          "description": "Badges to insert, in order. Ones that do not apply are skipped."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "figurehead",
+  "version": "0.1.0",
+  "description": "Launch-readiness audit for GitHub repos: README, metadata, community files, releases, package, distribution and CI.",
+  "keywords": [
+    "github",
+    "readme",
+    "launch",
+    "audit",
+    "lint",
+    "open-source",
+    "repository",
+    "checklist",
+    "community-health",
+    "npm",
+    "github-action",
+    "claude-code"
+  ],
+  "homepage": "https://github.com/aijacob/figurehead#readme",
+  "bugs": {
+    "url": "https://github.com/aijacob/figurehead/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/figurehead.git"
+  },
+  "license": "MIT",
+  "author": "Athul Iyju Jacob <aijacob@oldport.ae>",
+  "type": "module",
+  "bin": {
+    "figurehead": "src/cli/bin.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "audit:self": "node src/cli/bin.js .",
+    "docs:rules": "node scripts/gen-rules-doc.js",
+    "assets": "node scripts/render-assets.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

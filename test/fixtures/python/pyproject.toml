@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytool"
+version = "0.3.0"
+description = "A tidy Python tool."
+readme = "README.md"
+license = { text = "MIT" }
+keywords = ["tidy", "python", "cli"]
+authors = [{ name = "Py Dev", email = "py@dev.test" }]
+dependencies = [
+  "mcp>=1.2",
+  "httpx",
+]
+
+[project.scripts]
+pytool = "pytool.cli:main"
+
+[project.urls]
+Homepage = "https://pytool.dev"
+Repository = "https://github.com/acme/pytool"
+Issues = "https://github.com/acme/pytool/issues"

@@ -1,0 +1,13 @@
+{
+  "name": "goodtool",
+  "version": "1.2.0",
+  "description": "Checks your widgets before you ship them.",
+  "keywords": ["widgets", "lint", "cli"],
+  "license": "MIT",
+  "author": "Acme Tools <dev@acme.dev>",
+  "homepage": "https://github.com/acme/goodtool#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/acme/goodtool.git" },
+  "bugs": { "url": "https://github.com/acme/goodtool/issues" },
+  "bin": { "goodtool": "src/cli.js" },
+  "files": ["src", "README.md", "LICENSE"]
+}

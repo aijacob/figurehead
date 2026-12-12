@@ -1,0 +1,4 @@
+{
+  "name": "claude-code-plugins",
+  "plugins": [{ "name": "bad tool", "source": "plugins/x" }, { "name": "dup", "source": "./missing" }, { "name": "dup", "source": "./" }]
+}

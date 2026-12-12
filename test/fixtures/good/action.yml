@@ -1,0 +1,13 @@
+name: 'goodtool widget check'
+description: 'Check widgets on every pull request.'
+author: 'Acme Tools'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  path:
+    description: 'Folder to check'
+    default: '.'
+runs:
+  using: 'node20'
+  main: 'src/cli.js'
