@@ -110,7 +110,7 @@ git clone https://github.com/aijacob/figurehead
 Copy-Item -Recurse figurehead\skills\figurehead $HOME\.claude\skills\
 ```
 
-For claude.ai, zip the `skills/figurehead` folder and upload it under Settings > Capabilities > Skills.
+For claude.ai, zip the `skills/figurehead` folder and upload it as a custom skill in your claude.ai settings.
 
 ### GitHub Action
 
