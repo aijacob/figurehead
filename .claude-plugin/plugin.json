@@ -1,0 +1,13 @@
+{
+  "name": "figurehead",
+  "version": "0.1.0",
+  "description": "Launch-readiness audit for GitHub repos: score the README, metadata, community files, releases, package and CI, then fix the gaps.",
+  "author": {
+    "name": "Athul Iyju Jacob",
+    "email": "aijacob@oldport.ae"
+  },
+  "homepage": "https://github.com/aijacob/figurehead#readme",
+  "repository": "https://github.com/aijacob/figurehead",
+  "license": "MIT",
+  "keywords": ["readme", "launch", "audit", "github", "open-source", "release"]
+}

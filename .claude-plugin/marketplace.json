@@ -1,0 +1,16 @@
+{
+  "name": "figurehead",
+  "description": "figurehead: make your repo look ready before anyone sees it.",
+  "owner": {
+    "name": "Athul Iyju Jacob",
+    "email": "aijacob@oldport.ae"
+  },
+  "plugins": [
+    {
+      "name": "figurehead",
+      "source": "./",
+      "description": "Launch-readiness audit for GitHub repos, with /figurehead and /figurehead-fix commands and an agent skill.",
+      "category": "development"
+    }
+  ]
+}

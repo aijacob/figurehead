@@ -1,0 +1,123 @@
+name: 'figurehead launch audit'
+description: 'Score a repo for launch readiness on every pull request: README, metadata, community files, releases, package and CI.'
+author: 'Athul Iyju Jacob <aijacob@oldport.ae>'
+branding:
+  icon: 'anchor'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Folder to audit, relative to the workspace.'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail the step when a finding has this severity or higher: error, warning, info or none.'
+    required: false
+    default: 'error'
+  min-score:
+    description: 'Also fail when the overall score is below this number (0 to 100).'
+    required: false
+    default: '0'
+  only:
+    description: 'Comma-separated categories to check (readme, metadata, community, releases, package, distribution, ci). Empty means all.'
+    required: false
+    default: ''
+  config:
+    description: 'Path to a config file. Defaults to figurehead.config.json in the audited folder.'
+    required: false
+    default: ''
+  check-links:
+    description: 'Check external README links over HTTP.'
+    required: false
+    default: 'true'
+  offline:
+    description: 'Make no network requests (skips GitHub API and link checks).'
+    required: false
+    default: 'false'
+  compare-base:
+    description: 'On pull requests, also audit the base commit and report the score change.'
+    required: false
+    default: 'true'
+  comment:
+    description: 'On pull requests, post the report as a comment and update it on later runs. Needs pull-requests: write.'
+    required: false
+    default: 'true'
+  sarif:
+    description: 'Upload findings to GitHub code scanning as SARIF. Needs security-events: write.'
+    required: false
+    default: 'false'
+  node-version:
+    description: 'Set up this Node.js version first (for self-hosted runners without Node 20 or later). Empty uses the runner Node.'
+    required: false
+    default: ''
+  token:
+    description: 'Token for the GitHub API (metadata, releases, CI checks and the PR comment).'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  score:
+    description: 'Overall score, 0 to 100.'
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: 'Letter grade, A to F.'
+    value: ${{ steps.audit.outputs.grade }}
+  base-score:
+    description: 'Score of the pull request base, when compared.'
+    value: ${{ steps.audit.outputs.base-score }}
+  delta:
+    description: 'Score change versus the base, when compared.'
+    value: ${{ steps.audit.outputs.delta }}
+  errors:
+    description: 'Number of error findings.'
+    value: ${{ steps.audit.outputs.errors }}
+  warnings:
+    description: 'Number of warning findings.'
+    value: ${{ steps.audit.outputs.warnings }}
+  report-json:
+    description: 'Path to the JSON report.'
+    value: ${{ steps.audit.outputs.report-json }}
+  sarif-file:
+    description: 'Path to the SARIF file, when sarif is true.'
+    value: ${{ steps.audit.outputs.sarif-file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      if: inputs.node-version != ''
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run figurehead
+      id: audit
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/action/run.js"
+      env:
+        FH_PATH: ${{ inputs.path }}
+        FH_FAIL_ON: ${{ inputs.fail-on }}
+        FH_MIN_SCORE: ${{ inputs.min-score }}
+        FH_ONLY: ${{ inputs.only }}
+        FH_CONFIG: ${{ inputs.config }}
+        FH_CHECK_LINKS: ${{ inputs.check-links }}
+        FH_OFFLINE: ${{ inputs.offline }}
+        FH_COMPARE_BASE: ${{ inputs.compare-base }}
+        FH_COMMENT: ${{ inputs.comment }}
+        FH_SARIF: ${{ inputs.sarif }}
+        FH_TOKEN: ${{ inputs.token }}
+        GITHUB_TOKEN: ${{ inputs.token }}
+
+    - name: Upload SARIF
+      if: inputs.sarif == 'true' && steps.audit.outputs.sarif-file != ''
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ steps.audit.outputs.sarif-file }}
+        category: figurehead
+
+    - name: Check result
+      if: steps.audit.outputs.failed == 'true'
+      shell: bash
+      run: |
+        echo "figurehead: findings reached fail-on=${{ inputs.fail-on }} or the score is below min-score=${{ inputs.min-score }}."
+        exit 1
