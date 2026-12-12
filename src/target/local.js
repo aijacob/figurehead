@@ -51,7 +51,8 @@ export class LocalRepo extends Repo {
 
     const inside = run('git', ['rev-parse', '--is-inside-work-tree'], root);
     const top = inside && run('git', ['rev-parse', '--show-toplevel'], root);
-    this.isGit = Boolean(inside && top && path.resolve(top.trim()) === path.resolve(root));
+    const same = (a, b) => (isWin ? path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase() : path.resolve(a) === path.resolve(b));
+    this.isGit = Boolean(inside && top && same(top.trim(), root));
 
     if (this.isGit) {
       const out = run('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], root);
