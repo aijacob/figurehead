@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="959" height="928" viewBox="0 0 959 928">
+  <rect width="959" height="928" rx="12" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="958" height="927" rx="12" fill="none" stroke="#30363d"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f56"/><circle cx="44" cy="22" r="6" fill="#ffbd2e"/><circle cx="64" cy="22" r="6" fill="#27c93f"/>
+  <text x="479.5" y="27" text-anchor="middle" font-family="'DejaVu Sans', 'Segoe UI', Arial, sans-serif" font-size="13" fill="#8b949e">$ npx figurehead --offline</text>
+  <g font-family="'DejaVu Sans Mono', 'Cascadia Mono', Consolas, Menlo, monospace" font-size="15">
+  <text y="64" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9" font-weight="700">figurehead</tspan><tspan x="127.3" fill="#c9d1d9" opacity="0.6">0.1.0</tspan><tspan x="190.5" fill="#c9d1d9" opacity="0.6">·</tspan><tspan x="199.6" fill="#c9d1d9">  . (aijacob/unbot)</tspan></text>
+  <text y="86" xml:space="preserve"></text>
+  <text y="108" xml:space="preserve"><tspan x="46.1" fill="#c9d1d9" font-weight="700">Score</tspan><tspan x="100.2" fill="#d29922" font-weight="700">88/100</tspan><tspan x="172.5" fill="#d29922" font-weight="700">B</tspan></text>
+  <text y="130" xml:space="preserve"></text>
+  <text y="152" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  README            </tspan><tspan x="208.6" fill="#3fb950">███████████████████</tspan><tspan x="380.2" fill="#6e7681">░</tspan><tspan x="389.2" fill="#c9d1d9">   93   </tspan><tspan x="461.4" fill="#c9d1d9" opacity="0.6">11 passed, 1 failed, 1 not checked</tspan></text>
+  <text y="174" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  Repo metadata     </tspan><tspan x="208.6" fill="#6e7681">····················   -   not checked</tspan></text>
+  <text y="196" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  Community files   </tspan><tspan x="208.6" fill="#ff7b72">████████████</tspan><tspan x="317.0" fill="#6e7681">░░░░░░░░</tspan><tspan x="389.2" fill="#c9d1d9">   60   </tspan><tspan x="461.4" fill="#c9d1d9" opacity="0.6">4 passed, 3 failed</tspan></text>
+  <text y="218" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  Releases          </tspan><tspan x="208.6" fill="#3fb950">████████████████████</tspan><tspan x="389.2" fill="#c9d1d9">  100   </tspan><tspan x="461.4" fill="#c9d1d9" opacity="0.6">2 passed, 2 not checked</tspan></text>
+  <text y="240" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  Package manifest  </tspan><tspan x="208.6" fill="#6e7681">····················   -   not checked</tspan></text>
+  <text y="262" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  Distribution      </tspan><tspan x="208.6" fill="#3fb950">██████████████████</tspan><tspan x="371.1" fill="#6e7681">░░</tspan><tspan x="389.2" fill="#c9d1d9">   92   </tspan><tspan x="461.4" fill="#c9d1d9" opacity="0.6">9 passed, 1 failed, 3 not checked</tspan></text>
+  <text y="284" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  CI health         </tspan><tspan x="208.6" fill="#3fb950">████████████████████</tspan><tspan x="389.2" fill="#c9d1d9">  100   </tspan><tspan x="461.4" fill="#c9d1d9" opacity="0.6">2 passed, 1 not checked</tspan></text>
+  <text y="306" xml:space="preserve"></text>
+  <text y="328" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9" font-weight="700">README</tspan></text>
+  <text y="350" xml:space="preserve"><tspan x="46.1" fill="#d29922">⚠</tspan><tspan x="55.1" fill="#c9d1d9"> No "License" heading.</tspan><tspan x="253.7" fill="#c9d1d9" opacity="0.6">  README.md</tspan></text>
+  <text y="372" xml:space="preserve"><tspan x="64.1" fill="#6e7681">readme/license-section</tspan><tspan x="280.8" fill="#c9d1d9" opacity="0.6">fix: Add a "License" section at the end, for example "MIT. See LICENSE."</tspan></text>
+  <text y="394" xml:space="preserve"></text>
+  <text y="416" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9" font-weight="700">Community files</tspan></text>
+  <text y="438" xml:space="preserve"><tspan x="46.1" fill="#d29922">⚠</tspan><tspan x="55.1" fill="#c9d1d9"> No CODE_OF_CONDUCT file.</tspan></text>
+  <text y="460" xml:space="preserve"><tspan x="64.1" fill="#6e7681">community/code-of-conduct</tspan><tspan x="307.9" fill="#c9d1d9" opacity="0.6">fix: Run `figurehead fix` to create CODE_OF_CONDUCT.md with your</tspan></text>
+  <text y="482" xml:space="preserve"><tspan x="82.2" fill="#c9d1d9" opacity="0.6">contact address.</tspan></text>
+  <text y="504" xml:space="preserve"><tspan x="46.1" fill="#d29922">⚠</tspan><tspan x="55.1" fill="#c9d1d9"> No SECURITY policy.</tspan></text>
+  <text y="526" xml:space="preserve"><tspan x="64.1" fill="#6e7681">community/security</tspan><tspan x="244.7" fill="#c9d1d9" opacity="0.6">fix: Run `figurehead fix` to create SECURITY.md, and enable private</tspan></text>
+  <text y="548" xml:space="preserve"><tspan x="82.2" fill="#c9d1d9" opacity="0.6">vulnerability reporting in Settings &gt; Security.</tspan></text>
+  <text y="570" xml:space="preserve"><tspan x="46.1" fill="#d29922">⚠</tspan><tspan x="55.1" fill="#c9d1d9"> No pull request template.</tspan></text>
+  <text y="592" xml:space="preserve"><tspan x="64.1" fill="#6e7681">community/pr-template</tspan><tspan x="271.8" fill="#c9d1d9" opacity="0.6">fix: Run `figurehead fix` to create .github/PULL_REQUEST_TEMPLATE.md.</tspan></text>
+  <text y="614" xml:space="preserve"></text>
+  <text y="636" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9" font-weight="700">Distribution</tspan></text>
+  <text y="658" xml:space="preserve"><tspan x="46.1" fill="#d29922">⚠</tspan><tspan x="55.1" fill="#c9d1d9"> skills/unbot/SKILL.md description is 414 characters; aim for under 200.</tspan><tspan x="705.3" fill="#c9d1d9" opacity="0.6">  skills/unbot/SKILL.md:1</tspan></text>
+  <text y="680" xml:space="preserve"><tspan x="64.1" fill="#6e7681">dist/skill-description-length</tspan><tspan x="344.0" fill="#c9d1d9" opacity="0.6">fix: Trim the description to one sentence that says what the</tspan></text>
+  <text y="702" xml:space="preserve"><tspan x="82.2" fill="#c9d1d9" opacity="0.6">skill does and when to use it.</tspan></text>
+  <text y="724" xml:space="preserve"></text>
+  <text y="746" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9" font-weight="700">Notes</tspan></text>
+  <text y="768" xml:space="preserve"><tspan x="46.1" fill="#6e7681">-</tspan><tspan x="55.1" fill="#c9d1d9"> GitHub-side checks skipped: offline mode.</tspan></text>
+  <text y="790" xml:space="preserve"><tspan x="46.1" fill="#6e7681">-</tspan><tspan x="55.1" fill="#c9d1d9"> 16 external link(s) not checked (link checking is off).</tspan></text>
+  <text y="812" xml:space="preserve"><tspan x="46.1" fill="#6e7681">-</tspan><tspan x="55.1" fill="#c9d1d9"> v1.1.1 is 0 commit(s) and 0 day(s) behind the default branch.</tspan></text>
+  <text y="834" xml:space="preserve"></text>
+  <text y="856" xml:space="preserve"><tspan x="28.0" fill="#c9d1d9">  0 errors, 5 warnings  </tspan><tspan x="244.7" fill="#c9d1d9" opacity="0.6">·</tspan><tspan x="253.7" fill="#c9d1d9">  run </tspan><tspan x="307.9" fill="#39c5cf">figurehead fix --dry-run</tspan><tspan x="524.6" fill="#c9d1d9"> to preview automatic fixes  </tspan><tspan x="786.5" fill="#c9d1d9" opacity="0.6">·</tspan><tspan x="795.5" fill="#c9d1d9">  23 not</tspan></text>
+  <text y="878" xml:space="preserve"><tspan x="64.1" fill="#c9d1d9">checked (--verbose)</tspan></text>
+  </g>
+</svg>

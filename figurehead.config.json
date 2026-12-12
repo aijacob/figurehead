@@ -1,0 +1,9 @@
+{
+  "$schema": "./schema/figurehead.config.schema.json",
+  "fix": {
+    "accentColor": "#1f6feb",
+    "pitch": "Make your repo look ready before anyone sees it.",
+    "author": "Athul Iyju Jacob",
+    "email": "aijacob@oldport.ae"
+  }
+}

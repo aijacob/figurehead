@@ -1,0 +1,34 @@
+[1mfigurehead[22m [2m0.1.0[22m  [2m·[22m  . (aijacob/unbot)
+
+  [1mScore[22m [33m[1m88/100[22m[39m  [33m[1mB[22m[39m
+
+  README            [32m███████████████████[39m[90m░[39m   93   [2m11 passed, 1 failed, 1 not checked[22m
+  Repo metadata     [90m····················   -   not checked[39m
+  Community files   [31m████████████[39m[90m░░░░░░░░[39m   60   [2m4 passed, 3 failed[22m
+  Releases          [32m████████████████████[39m[90m[39m  100   [2m2 passed, 2 not checked[22m
+  Package manifest  [90m····················   -   not checked[39m
+  Distribution      [32m██████████████████[39m[90m░░[39m   92   [2m9 passed, 1 failed, 3 not checked[22m
+  CI health         [32m████████████████████[39m[90m[39m  100   [2m2 passed, 1 not checked[22m
+
+[1mREADME[22m
+  [33m⚠[39m No "License" heading.[2m  README.md[22m
+    [90mreadme/license-section[39m  [2mfix: Add a "License" section at the end, for example "MIT. See LICENSE."[22m
+
+[1mCommunity files[22m
+  [33m⚠[39m No CODE_OF_CONDUCT file.
+    [90mcommunity/code-of-conduct[39m  [2mfix: Run `figurehead fix` to create CODE_OF_CONDUCT.md with your contact address.[22m
+  [33m⚠[39m No SECURITY policy.
+    [90mcommunity/security[39m  [2mfix: Run `figurehead fix` to create SECURITY.md, and enable private vulnerability reporting in Settings > Security.[22m
+  [33m⚠[39m No pull request template.
+    [90mcommunity/pr-template[39m  [2mfix: Run `figurehead fix` to create .github/PULL_REQUEST_TEMPLATE.md.[22m
+
+[1mDistribution[22m
+  [33m⚠[39m skills/unbot/SKILL.md description is 414 characters; aim for under 200.[2m  skills/unbot/SKILL.md:1[22m
+    [90mdist/skill-description-length[39m  [2mfix: Trim the description to one sentence that says what the skill does and when to use it.[22m
+
+[1mNotes[22m
+  [90m-[39m GitHub-side checks skipped: offline mode.
+  [90m-[39m 16 external link(s) not checked (link checking is off).
+  [90m-[39m v1.1.1 is 0 commit(s) and 0 day(s) behind the default branch.
+
+  0 errors, 5 warnings  [2m·[22m  run [36mfigurehead fix --dry-run[39m to preview automatic fixes  [2m·[22m  23 not checked (--verbose)
