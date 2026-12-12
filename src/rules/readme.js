@@ -124,12 +124,14 @@ export const readmeRules = [
     severity: 'warning',
     title: 'At least one usage example with real output',
     why: 'Showing what the tool prints lets readers judge it before installing.',
-    fix: 'Add a code block that shows a command and the output it produced, for example a ```text block after the command.',
+    fix: 'Add a code block that shows a command and the output it produced, for example a ```text block after the command, or `//=> result` comments in a library example.',
     async check(ctx) {
       const r = await ctx.readme();
       if (!r) return { skip: 'no README' };
       const has = r.md.codeBlocks.some((b) => {
         if (OUTPUT_LANGS.has(b.lang) && b.content.trim()) return true;
+        // Library READMEs often show results inline: `slugify('a b') //=> 'a-b'` or `# Output:`.
+        if (/(\/\/|#|--)\s*(=>|→|->)\s*\S|(\/\/|#)\s*(output|prints|returns|result)\s*:/i.test(b.content)) return true;
         const lines = b.content.split('\n');
         const prompt = lines.findIndex((l) => /^\s*(\$|>|PS [^>]*>|❯)\s+\S/.test(l));
         return prompt !== -1 && lines.slice(prompt + 1).some((l) => l.trim() && !/^\s*(\$|>|PS [^>]*>|❯|#)\s*/.test(l));

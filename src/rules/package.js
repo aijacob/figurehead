@@ -22,6 +22,17 @@ async function published(ctx) {
 /** @param {any} v */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
+/**
+ * npm fills in "bugs" and "homepage" from a GitHub "repository" field when
+ * they are missing, so they only need to be set for other hosts.
+ * @param {any} d package.json data
+ */
+function npmDerivesFromGitHub(d) {
+  const repo = typeof d.repository === 'string' ? d.repository : d.repository?.url;
+  if (!repo) return false;
+  return /^(github:)?[\w.-]+\/[\w.-]+$/.test(repo) || /github\.com[:/]/i.test(repo);
+}
+
 /** @param {any} urls @param {RegExp} key */
 const pyUrl = (urls, key) => Object.entries(urls || {}).find(([k]) => key.test(k))?.[1];
 
@@ -106,13 +117,14 @@ export const packageRules = [
     category: 'package',
     severity: 'warning',
     title: 'Package links to the issue tracker',
-    why: 'Registries show a "Report an issue" link from this field.',
+    why: 'Registries show a "Report an issue" link from this field. npm fills it in from a GitHub repository field, so this only fails for other hosts.',
     fix: 'npm: "bugs": { "url": "https://github.com/owner/repo/issues" }. Python: [project.urls] Issues.',
     async check(ctx) {
       const r = await published(ctx);
       if ('skip' in r) return r;
       const d = r.pkg.data;
       const v = r.pkg.kind === 'npm' ? (typeof d.bugs === 'string' ? d.bugs : d.bugs?.url || d.bugs?.email) : pyUrl(d.urls, /^(issues|bug ?tracker|bug reports?|tracker)$/i);
+      if (!str(v) && r.pkg.kind === 'npm' && npmDerivesFromGitHub(d)) return { findings: [], notes: ['package.json has no "bugs"; npm derives it from the GitHub "repository" field.'] };
       return str(v) ? [] : [{ message: `${r.pkg.path} has no bugs / issues URL.`, file: r.pkg.path }];
     }
   },
@@ -121,13 +133,14 @@ export const packageRules = [
     category: 'package',
     severity: 'warning',
     title: 'Package has a homepage',
-    why: 'The registry sidebar links "Homepage"; point it at docs or the README.',
+    why: 'The registry sidebar links "Homepage"; point it at docs or the README. npm fills it in from a GitHub repository field when it is missing.',
     fix: 'npm: "homepage": "https://github.com/owner/repo#readme". Python: [project.urls] Homepage.',
     async check(ctx) {
       const r = await published(ctx);
       if ('skip' in r) return r;
       const d = r.pkg.data;
       const v = r.pkg.kind === 'npm' ? d.homepage : pyUrl(d.urls, /^(homepage|home|documentation|docs)$/i);
+      if (!str(v) && r.pkg.kind === 'npm' && npmDerivesFromGitHub(d)) return { findings: [], notes: ['package.json has no "homepage"; npm derives it from the GitHub "repository" field.'] };
       return str(v) ? [] : [{ message: `${r.pkg.path} has no homepage.`, file: r.pkg.path }];
     }
   },

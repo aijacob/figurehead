@@ -64,7 +64,7 @@ Fix: Add a "Quick start" (or "Usage") section of at most about 40 lines that goe
 
 Why it matters: Showing what the tool prints lets readers judge it before installing.
 
-Fix: Add a code block that shows a command and the output it produced, for example a ```text block after the command.
+Fix: Add a code block that shows a command and the output it produced, for example a ```text block after the command, or `//=> result` comments in a library example.
 
 ### readme/demo-image
 
@@ -324,7 +324,7 @@ Fix: npm: "repository": { "type": "git", "url": "git+https://github.com/owner/re
 
 **Package links to the issue tracker.** Severity: `warning`.
 
-Why it matters: Registries show a "Report an issue" link from this field.
+Why it matters: Registries show a "Report an issue" link from this field. npm fills it in from a GitHub repository field, so this only fails for other hosts.
 
 Fix: npm: "bugs": { "url": "https://github.com/owner/repo/issues" }. Python: [project.urls] Issues.
 
@@ -332,7 +332,7 @@ Fix: npm: "bugs": { "url": "https://github.com/owner/repo/issues" }. Python: [pr
 
 **Package has a homepage.** Severity: `warning`.
 
-Why it matters: The registry sidebar links "Homepage"; point it at docs or the README.
+Why it matters: The registry sidebar links "Homepage"; point it at docs or the README. npm fills it in from a GitHub repository field when it is missing.
 
 Fix: npm: "homepage": "https://github.com/owner/repo#readme". Python: [project.urls] Homepage.
 
