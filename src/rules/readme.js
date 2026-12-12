@@ -37,7 +37,7 @@ const QUICK_START_HEADING = /^(quick\s*-?\s*start|getting\s+started|get\s+starte
 const OUTPUT_LANGS = new Set(['text', 'txt', 'console', 'shell-session', 'shellsession', 'output', 'terminal', 'ansi', 'log', 'plaintext']);
 const DEMO_EXT = /\.(gif|png|jpe?g|webp|svg|mp4|webm|mov|apng|avif)(\?|#|$)/i;
 const PLACEHOLDER_PATTERNS = [
-  { re: /\bTODO\b/, label: 'TODO' },
+  { re: /\bTODO\b(?!\s+Group)/, label: 'TODO' },
   { re: /\bTBD\b/, label: 'TBD' },
   { re: /\bFIXME\b/, label: 'FIXME' },
   { re: /lorem ipsum/i, label: 'lorem ipsum' },

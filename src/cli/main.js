@@ -124,7 +124,7 @@ export async function main(argv, io = {}) {
   }
 }
 
-/** @param {any} o @param {string} [targetDir] */
+/** @param {string|undefined} target @param {any} o */
 async function prepare(target, o, { cwd, env, fetch, err }, { links = true } = {}) {
   const localDir = target ? path.resolve(cwd, target) : cwd;
   const { config, path: cfgPath } = await loadConfig({ dir: !o.remote && existsSync(localDir) ? localDir : cwd, file: o.config ? path.resolve(cwd, o.config) : null });

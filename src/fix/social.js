@@ -82,15 +82,17 @@ export function socialPreviewSvg({ name, pitch, accent, footer }) {
 /**
  * Render SVG to PNG. Imported lazily so audits never load the native module.
  * @param {string} svg
+ * @param {number} [width]
+ * @param {string|null} [background] null keeps transparency
  * @returns {Promise<Buffer>}
  */
-export async function renderPng(svg, width = SOCIAL_WIDTH) {
+export async function renderPng(svg, width = SOCIAL_WIDTH, background = '#0d1117') {
   let Resvg;
   try {
     ({ Resvg } = await import('@resvg/resvg-js'));
   } catch {
     throw new Error('rendering PNGs needs @resvg/resvg-js; install it with "npm install @resvg/resvg-js"');
   }
-  const r = new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }, background: '#0d1117' });
+  const r = new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }, ...(background ? { background } : {}) });
   return Buffer.from(r.render().asPng());
 }

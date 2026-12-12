@@ -113,35 +113,44 @@ export function parseMarkdown(source) {
       }
     }
 
-    let text = raw;
+    // Inline code first, so `<!--` or links inside backticks are not read as
+    // markup. `full` keeps the code spans for heading text and slugs.
+    let text = stripInlineCode(raw);
+    let full = raw;
+    /** Blank the same columns in both strings. @param {number} a @param {number} b */
+    const blank = (a, b) => {
+      text = text.slice(0, a) + ' '.repeat(b - a) + text.slice(b);
+      full = full.slice(0, a) + ' '.repeat(b - a) + full.slice(b);
+    };
     if (inHtmlComment) {
       const end = text.indexOf('-->');
       if (end === -1) {
         inCode[i] = true;
         continue;
       }
-      text = ' '.repeat(end + 3) + text.slice(end + 3);
+      blank(0, end + 3);
       inHtmlComment = false;
     }
-    text = text.replace(/<!--.*?-->/g, (m) => ' '.repeat(m.length));
+    for (const m of [...text.matchAll(/<!--.*?-->/g)]) blank(m.index, m.index + m[0].length);
     const commentStart = text.indexOf('<!--');
     if (commentStart !== -1) {
       inHtmlComment = true;
       text = text.slice(0, commentStart);
+      full = full.slice(0, commentStart);
     }
 
-    const visible = stripInlineCode(text);
+    const visible = text;
 
     // Headings: ATX, setext, and HTML <h1>-<h6>.
-    const atx = visible.match(/^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+    const atx = full.match(/^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
     if (atx) {
       const htext = atx[2].trim();
       headings.push({ level: atx[1].length, text: htext, line: lineNo, slug: addSlug(htext) });
-    } else if (i + 1 < lines.length && visible.trim() && /^ {0,3}(=+|-+)\s*$/.test(lines[i + 1]) && !/^\s*([-*+]|\d+[.)])\s/.test(visible) && !/^ {0,3}(=+|-+)\s*$/.test(visible) && !/^\s*$/.test(lines[i + 1]) && !/^\s*\|/.test(visible)) {
+    } else if (i + 1 < lines.length && visible.trim() && /^ {0,3}(=+|-+)\s*$/.test(lines[i + 1]) && !/^\s*([-*+]|\d+[.)])\s/.test(visible) && !/^ {0,3}(=+|-+)\s*$/.test(visible) && !/^\s*\|/.test(visible)) {
       const level = lines[i + 1].trim()[0] === '=' ? 1 : 2;
       // A "---" under a paragraph line is a setext h2 only if the paragraph is one line.
       if (level === 1 || i === 0 || !lines[i - 1].trim()) {
-        headings.push({ level, text: visible.trim(), line: lineNo, slug: addSlug(visible.trim()) });
+        headings.push({ level, text: full.trim(), line: lineNo, slug: addSlug(full.trim()) });
       }
     }
     for (const m of visible.matchAll(/<h([1-6])[^>]*>(.*?)<\/h\1>/gi)) {

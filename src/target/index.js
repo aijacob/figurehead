@@ -24,7 +24,7 @@ export async function openTarget(target, opts = {}) {
   const local = target ? path.resolve(cwd, target) : cwd;
   const isDir = existsSync(local) && statSync(local).isDirectory();
   if (!opts.remote && isDir) {
-    const repo = new LocalRepo(local, { ...common, mode: 'local', label: path.relative(cwd, local) || '.' });
+    const repo = new LocalRepo(local, { ...common, mode: 'local', label: labelFor(cwd, local) });
     await repo.load();
     return { repo, token: tok };
   }
@@ -35,4 +35,11 @@ export async function openTarget(target, opts = {}) {
   const repo = new RemoteRepo(slug, { ...common, mode: 'remote', label: `${slug.owner}/${slug.repo}`, ref: opts.ref });
   await repo.load();
   return { repo, token: tok };
+}
+
+/** A short label: relative when inside cwd, absolute otherwise. @param {string} cwd @param {string} abs */
+function labelFor(cwd, abs) {
+  const rel = path.relative(cwd, abs);
+  if (!rel) return '.';
+  return rel.startsWith('..') || path.isAbsolute(rel) ? abs : rel;
 }

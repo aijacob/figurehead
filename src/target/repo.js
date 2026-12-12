@@ -123,7 +123,19 @@ export class Repo {
         return null;
       }
       const { owner, repo } = /** @type {{owner:string,repo:string}} */ (this.slug);
-      const r = await this.github.request('GET', `/repos/${owner}/${repo}`, { allow404: true });
+      let r;
+      try {
+        r = await this.github.request('GET', `/repos/${owner}/${repo}`, { allow404: true });
+      } catch (err) {
+        // A rejected token should not block public data: retry once without it.
+        if (/** @type {any} */ (err).status === 401 && this.github.token) {
+          this.github.token = null;
+          this.github.log('GitHub rejected the token; continuing without it');
+          return this._memo.delete('apiRepo') && this.apiRepo();
+        }
+        this.unavailable.api = /** @type {Error} */ (err).message;
+        return null;
+      }
       if (r.status === 404) {
         this.unavailable.api = `GitHub repo ${owner}/${repo} not found (not created yet, or private and no token)`;
         return null;
@@ -184,9 +196,22 @@ export class Repo {
     });
   }
 
+  /**
+   * Run a GitHub lookup; on failure record why and return null.
+   * @template T @param {string} key @param {() => Promise<T>} fn @returns {Promise<T|null>}
+   */
+  async safe(key, fn) {
+    try {
+      return await fn();
+    } catch (err) {
+      this.unavailable[key] = /** @type {Error} */ (err).message;
+      return null;
+    }
+  }
+
   /** @returns {Promise<Release[]|null>} */
   releases() {
-    return this.memo('releases', async () => {
+    return this.memo('releases', () => this.safe('releases', async () => {
       const d = await this.apiRepo();
       if (!d) return null;
       const { owner, repo } = /** @type {{owner:string,repo:string}} */ (this.slug);
@@ -201,12 +226,17 @@ export class Repo {
           prerelease: Boolean(r.prerelease),
           publishedAt: r.published_at || r.created_at || null
         }));
-    });
+    }));
   }
 
   /** @returns {Promise<string[]|null>} */
   tags() {
-    return this.memo('tags', async () => {
+    return this.memo('tags', () => this.apiTags());
+  }
+
+  /** @returns {Promise<string[]|null>} */
+  apiTags() {
+    return this.safe('tags', async () => {
       const d = await this.apiRepo();
       if (!d) return null;
       const { owner, repo } = /** @type {{owner:string,repo:string}} */ (this.slug);
@@ -221,7 +251,12 @@ export class Repo {
    * @returns {Promise<{ commits: number|null, days: number|null }|null>}
    */
   releaseLag(tag) {
-    return this.memo(`lag:${tag}`, async () => {
+    return this.memo(`lag:${tag}`, () => this.apiReleaseLag(tag));
+  }
+
+  /** @param {string} tag @returns {Promise<{ commits: number|null, days: number|null }|null>} */
+  apiReleaseLag(tag) {
+    return this.safe('lag', async () => {
       const d = await this.apiRepo();
       if (!d) return null;
       const { owner, repo } = /** @type {{owner:string,repo:string}} */ (this.slug);
@@ -237,7 +272,7 @@ export class Repo {
 
   /** @returns {Promise<CiRun|null>} */
   ciRun() {
-    return this.memo('ciRun', async () => {
+    return this.memo('ciRun', () => this.safe('ci', async () => {
       const d = await this.apiRepo();
       if (!d) return null;
       const { owner, repo } = /** @type {{owner:string,repo:string}} */ (this.slug);
@@ -246,7 +281,7 @@ export class Repo {
       if (!runs.length) return { conclusion: null, branch: d.default_branch };
       const run = runs.find((r) => ['push', 'schedule', 'workflow_dispatch'].includes(r.event)) || runs[0];
       return { conclusion: run.conclusion, name: run.name, url: run.html_url, createdAt: run.created_at, branch: d.default_branch };
-    });
+    }));
   }
 
   /** @returns {Promise<PackInfo|null>} */

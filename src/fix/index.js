@@ -79,9 +79,13 @@ export async function planFixes(repo, config, result, { only = null, remote = fa
         accent: config.fix.accentColor,
         footer: facts.slug ? `github.com/${facts.slug.owner}/${facts.slug.repo}` : null
       });
-      const png = await renderPng(svg);
-      plan.files.push({ path: p, kind: 'create', before: '', after: null, binary: png, reason: 'metadata/social-preview' });
-      plan.notes.push('Upload .github/social-preview.png in the repo Settings > General > Social preview. The GitHub API cannot set it.');
+      try {
+        const png = await renderPng(svg);
+        plan.files.push({ path: p, kind: 'create', before: '', after: null, binary: png, reason: 'metadata/social-preview' });
+        plan.notes.push('Upload .github/social-preview.png in the repo Settings > General > Social preview. The GitHub API cannot set it.');
+      } catch (err) {
+        plan.notes.push(`Skipped the social preview: ${/** @type {Error} */ (err).message}.`);
+      }
     }
   }
 

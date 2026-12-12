@@ -87,7 +87,7 @@ export class LocalRepo extends Repo {
         const local = out ? out.split(/\r?\n/).filter(Boolean) : [];
         if (local.length) return local;
       }
-      return super.tags();
+      return this.apiTags();
     });
   }
 
@@ -105,7 +105,7 @@ export class LocalRepo extends Repo {
           return { commits, days };
         }
       }
-      return super.releaseLag(tag);
+      return this.apiReleaseLag(tag);
     });
   }
 

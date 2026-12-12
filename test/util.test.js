@@ -154,3 +154,9 @@ test('http: mapLimit keeps order and limits concurrency', async () => {
   assert.deepEqual(out, [2, 4, 6, 8, 10, 12]);
   assert.ok(peak <= 2);
 });
+
+test('markdown: inline code is ignored for links but kept in heading slugs', () => {
+  const md = parseMarkdown('## Install `npm`\n\nUse `[x](nope.md)` and `<!-- not a comment`.\n\n[real](#install-npm)\n');
+  assert.equal(md.headings[0].slug, 'install-npm');
+  assert.deepEqual(md.links.map((l) => l.url), ['#install-npm']);
+});

@@ -101,3 +101,33 @@ test('LocalRepo: walks a non-git folder and reports offline reasons', async () =
   assert.equal(await repo.meta(), null);
   assert.match(repo.why('meta'), /offline/);
 });
+
+test('Repo: a rejected token falls back to unauthenticated reads', async () => {
+  const seen = [];
+  const fetch = async (url, init) => {
+    seen.push(Boolean(init?.headers?.authorization));
+    if (init?.headers?.authorization) return json({ message: 'Bad credentials' }, 401);
+    return json({ default_branch: 'main', description: 'd', topics: [], has_issues: true, html_url: 'x' });
+  };
+  const logs = [];
+  const gh = new GitHub({ token: 'stale', fetch, log: (m) => logs.push(m) });
+  const repo = new LocalRepo(path.join(FIXTURES, 'good'), { mode: 'local', label: 'good', fetch, github: gh, slug: { owner: 'acme', repo: 'goodtool' } });
+  await repo.load();
+  const meta = await repo.meta();
+  assert.equal(meta.description, 'd');
+  assert.deepEqual(seen, [true, false]);
+  assert.match(logs.join(' '), /rejected the token/);
+});
+
+test('Repo: an API failure becomes a "not checked" reason, not a crash', async () => {
+  const fetch = async () => json({ message: 'Server Error' }, 500);
+  const repo = new LocalRepo(path.join(FIXTURES, 'good'), { mode: 'local', label: 'good', fetch, github: new GitHub({ fetch }), slug: { owner: 'acme', repo: 'goodtool' } });
+  await repo.load();
+  const r = await audit(repo, { ...defaultConfig(), checkLinks: false });
+  const lic = r.rules.find((x) => x.id === 'community/license');
+  assert.equal(lic.status, 'pass', 'local license check still runs');
+  const desc = r.rules.find((x) => x.id === 'metadata/description');
+  assert.equal(desc.status, 'skip');
+  assert.match(desc.reason, /Server Error/);
+  assert.ok(!r.rules.some((x) => x.status === 'error'), JSON.stringify(r.rules.filter((x) => x.status === 'error')));
+});

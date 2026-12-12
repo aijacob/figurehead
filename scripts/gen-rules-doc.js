@@ -128,9 +128,32 @@ function schema() {
   };
 }
 
+function readmeTable() {
+  const out = ['| Category | Rule | Severity | Checks |', '| --- | --- | --- | --- |'];
+  for (const c of CATEGORIES) {
+    for (const r of RULES.filter((x) => x.category === c)) {
+      out.push(`| ${CATEGORY_LABELS[c]} | [\`${r.id}\`](docs/rules.md#${r.id.replace('/', '')}) | ${r.severity} | ${r.title}${r.fixable ? ' (fixable)' : ''} |`);
+    }
+  }
+  return out.join('\n');
+}
+
+/** Replace the text between two markers in README.md. */
+function readmeWithTable() {
+  const file = path.join(root, 'README.md');
+  const text = readFileSync(file, 'utf8');
+  const start = '<!-- figurehead:rules:start -->';
+  const end = '<!-- figurehead:rules:end -->';
+  const a = text.indexOf(start);
+  const b = text.indexOf(end);
+  if (a === -1 || b === -1) return text;
+  return text.slice(0, a + start.length) + '\n' + readmeTable() + '\n' + text.slice(b);
+}
+
 const outputs = [
   [path.join(root, 'docs', 'rules.md'), rulesDoc() + '\n'],
-  [path.join(root, 'schema', 'figurehead.config.schema.json'), JSON.stringify(schema(), null, 2) + '\n']
+  [path.join(root, 'schema', 'figurehead.config.schema.json'), JSON.stringify(schema(), null, 2) + '\n'],
+  [path.join(root, 'README.md'), readmeWithTable()]
 ];
 let stale = false;
 for (const [file, content] of outputs) {
