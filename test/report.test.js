@@ -50,7 +50,7 @@ test('text report shows score, categories, findings and fixes', () => {
   assert.match(t, /README\.md:13/);
   assert.ok(!t.includes('\x1b['), 'no color codes unless asked');
   assert.ok(formatText(bad, { color: true }).includes('\x1b['));
-  assert.ok(!t.includes('—'));
+  assert.ok(!t.includes('\u2014'));
 });
 
 test('json report is parseable and complete', () => {

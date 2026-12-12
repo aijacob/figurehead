@@ -140,7 +140,7 @@ test('every rule documents why it matters and how to fix it', () => {
     assert.ok(['error', 'warning', 'info'].includes(r.severity));
     for (const k of ['title', 'why', 'fix']) {
       assert.ok(r[k] && r[k].length > 5, `${r.id} needs ${k}`);
-      assert.ok(!r[k].includes('—'), `${r.id} ${k} has an em dash`);
+      assert.ok(!r[k].includes('\u2014'), `${r.id} ${k} has an em dash`);
     }
   }
 });

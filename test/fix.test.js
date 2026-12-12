@@ -39,7 +39,7 @@ test('planFixes creates the missing community files filled with real facts', asy
   assert.match(get('SECURITY.md'), /github\.com\/jodev\/widgetry\/security\/advisories\/new/);
   assert.match(get('LICENSE'), new RegExp(`Copyright \\(c\\) ${new Date().getFullYear()} Jo Dev`));
   assert.match(get('.github/ISSUE_TEMPLATE/bug_report.yml'), /npx widgetry --version/);
-  for (const f of plan.files) assert.ok(!String(f.after).includes('—'), `${f.path} has an em dash`);
+  for (const f of plan.files) assert.ok(!String(f.after).includes('\u2014'), `${f.path} has an em dash`);
 });
 
 test('planFixes never overwrites files that exist', async () => {

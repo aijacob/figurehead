@@ -33,7 +33,7 @@ test('cli: --help and --version', async () => {
   assert.equal(h.code, 0);
   assert.match(h.out, /Usage/);
   assert.match(h.out, /figurehead fix/);
-  assert.ok(!h.out.includes('—'));
+  assert.ok(!h.out.includes('\u2014'));
   const v = await run(['--version']);
   assert.match(v.out, /^\d+\.\d+\.\d+\n$/);
 });

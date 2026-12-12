@@ -57,6 +57,6 @@ test('LICENSE is MIT with the right holder', () => {
 
 test('docs: no em dashes and generated files are current', () => {
   for (const f of ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/rules.md', 'skills/figurehead/SKILL.md', 'commands/figurehead.md', 'commands/figurehead-fix.md', 'action.yml']) {
-    assert.ok(!read(f).includes('—'), `${f} contains an em dash`);
+    assert.ok(!read(f).includes('\u2014'), `${f} contains an em dash`);
   }
 });
