@@ -263,7 +263,7 @@ export const distributionRules = [
         }
         if (!desc.trim()) out.push({ message: `${f} frontmatter has no description.`, file: f, line: 1 });
         else if (desc.length > 1024) out.push({ message: `${f} description is ${desc.length} characters; the limit is 1024.`, file: f, line: 1 });
-        if (/<[a-z][^>]*>/i.test(name + desc)) out.push({ message: `${f} frontmatter contains XML or HTML tags.`, file: f, line: 1 });
+        if (/<[a-z][^<>]*>/i.test(name + desc)) out.push({ message: `${f} frontmatter contains XML or HTML tags.`, file: f, line: 1 });
       }
       return out;
     }

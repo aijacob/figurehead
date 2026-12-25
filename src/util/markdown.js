@@ -28,7 +28,7 @@ export function slugify(text) {
   return text
     .replace(/<[^>]+>/g, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]{0,1000})\]\([^)]{0,2000}\)/g, '$1')
     .replace(/[`*~]/g, '')
     .trim()
     .toLowerCase()
@@ -158,15 +158,15 @@ export function parseMarkdown(source) {
     }
 
     // Explicit anchors.
-    for (const m of visible.matchAll(/<a\s[^>]*(?:name|id)=["']([^"']+)["']/gi)) anchors.add(m[1].toLowerCase());
+    for (const m of visible.matchAll(/<a\s[^<>]*(?:name|id)=["']([^"']+)["']/gi)) anchors.add(m[1].toLowerCase());
     for (const m of visible.matchAll(/\sid=["']([^"']+)["']/gi)) anchors.add(m[1].toLowerCase());
 
     // Markdown images and links. Images first so "[![badge](img)](link)" yields both.
-    for (const m of visible.matchAll(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)) {
+    for (const m of visible.matchAll(/!\[([^\]]{0,1000})\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)) {
       links.push({ url: m[2], line: lineNo, kind: 'image', text: m[1], html: false });
     }
     const noImages = visible.replace(/!\[[^\]]*\]\([^)]*\)/g, (m) => 'x'.repeat(m.length));
-    for (const m of noImages.matchAll(/\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)) {
+    for (const m of noImages.matchAll(/\[([^\]]{0,1000})\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)) {
       links.push({ url: m[2], line: lineNo, kind: 'link', text: m[1], html: false });
     }
     // Reference definitions: [id]: url
@@ -180,7 +180,7 @@ export function parseMarkdown(source) {
     for (const m of visible.matchAll(/<source\s[^>]*?srcset=["']([^"'\s]+)[^"']*["'][^>]*>/gi)) {
       links.push({ url: m[1], line: lineNo, kind: 'image', text: '', html: true });
     }
-    for (const m of visible.matchAll(/<a\s[^>]*?href=["']([^"']+)["']/gi)) {
+    for (const m of visible.matchAll(/<a\s[^<>]*?href=["']([^"']+)["']/gi)) {
       links.push({ url: m[1], line: lineNo, kind: 'link', text: '', html: true });
     }
     // Autolinks <https://...>

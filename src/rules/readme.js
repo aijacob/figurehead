@@ -26,7 +26,7 @@ const INSTALL_PATTERNS = [
   /\bwinget\s+install\b/,
   /\bscoop\s+install\b/,
   /\bchoco\s+install\b/,
-  /^\s*-?\s*uses:\s*[\w.-]+\/[\w.-]+(\/[\w./-]+)?@/m,
+  /^[^\S\r\n]*-?[^\S\r\n]*uses:\s*[\w.-]+\/[\w.-]+(\/[\w./-]+)?@/m,
   /\/plugin\s+(install|marketplace\s+add)\b/,
   /\bclaude\s+plugin\s+(install|marketplace)\b/,
   /\bcurl\s.+\|\s*(ba)?sh\b/,
@@ -307,7 +307,7 @@ export const readmeRules = [
       if (!r) return { skip: 'no README' };
       const out = [];
       for (const { line, text } of r.md.proseLines) {
-        const t = stripInlineCode(text).replace(/\]\([^)]*\)/g, ']').replace(/<[^>]+>/g, ' ');
+        const t = stripInlineCode(text).replace(/\]\([^)]{0,2000}\)/g, ']').replace(/<[^<>]+>/g, ' ');
         for (const p of PLACEHOLDER_PATTERNS) {
           if (p.re.test(t)) {
             out.push({ message: `Placeholder text: ${p.label}.`, file: r.path, line });
@@ -358,10 +358,10 @@ function firstContentLines(md, limit) {
     }
     const stripped = raw
       .replace(/<!--.*?-->/g, '')
-      .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, '')
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-      .replace(/<img[^>]*>/gi, '')
-      .replace(/<\/?(p|div|picture|source|a|br|span|h[1-6]|b|strong|em|i|sub|sup|center)\b[^>]*>/gi, '')
+      .replace(/\[!\[[^\]]{0,1000}\]\([^)]{0,2000}\)\]\([^)]{0,2000}\)/g, '')
+      .replace(/!\[[^\]]{0,1000}\]\([^)]{0,2000}\)/g, '')
+      .replace(/<img[^<>]*>/gi, '')
+      .replace(/<\/?(p|div|picture|source|a|br|span|h[1-6]|b|strong|em|i|sub|sup|center)\b[^<>]*>/gi, '')
       .replace(/[*_`>]/g, '')
       .trim();
     if (!stripped) continue;

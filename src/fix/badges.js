@@ -76,7 +76,7 @@ export function applyBadges(readme, badges) {
   const end = start === -1 ? -1 : lines.findIndex((l, i) => i > start && l.trim() === BADGE_END);
 
   const outside = start !== -1 && end !== -1 ? [...lines.slice(0, start), ...lines.slice(end + 1)].join('\n') : readme;
-  const outsideBadges = [...outside.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1]).filter(isBadgeUrl);
+  const outsideBadges = [...outside.matchAll(/!\[[^\]]{0,1000}\]\(([^)\s]+)/g)].map((m) => m[1]).filter(isBadgeUrl);
   const keep = badges.filter((b) => !outsideBadges.some((u) => b.detect.test(u)));
   const blockLine = keep.map((b) => b.markdown).join(' ');
 
