@@ -118,6 +118,9 @@ runs:
     - name: Check result
       if: steps.audit.outputs.failed == 'true'
       shell: bash
+      env:
+        FH_FAIL_ON: ${{ inputs.fail-on }}
+        FH_MIN_SCORE: ${{ inputs.min-score }}
       run: |
-        echo "figurehead: findings reached fail-on=${{ inputs.fail-on }} or the score is below min-score=${{ inputs.min-score }}."
+        echo "figurehead: findings reached fail-on=$FH_FAIL_ON or the score is below min-score=$FH_MIN_SCORE."
         exit 1

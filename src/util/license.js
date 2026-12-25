@@ -44,7 +44,7 @@ export function detectLicense(text) {
       break;
     }
   }
-  const copyright = (text.match(/^\s*Copyright\s*(?:\(c\)|©)?\s*(.+)$/im) || [])[1]?.trim() || null;
+  const copyright = (text.match(/^[^\S\r\n]*Copyright\s*(?:\(c\)|©)?\s*(.+)$/im) || [])[1]?.trim() || null;
   return { spdx, placeholder: PLACEHOLDERS.test(text), copyright };
 }
 
