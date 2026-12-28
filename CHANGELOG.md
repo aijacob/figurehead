@@ -4,6 +4,8 @@ All notable changes to figurehead are listed here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+- The license is now Apache 2.0 instead of MIT, with a NOTICE file that credits Athul Iyju Jacob. Versions already released stay under MIT.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
