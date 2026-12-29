@@ -14,7 +14,7 @@ const AUTHOR = 'Athul Iyju Jacob <aijacob@oldport.ae>';
 test('package.json: author, license, bin and files', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.author, AUTHOR);
-  assert.equal(pkg.license, 'MIT');
+  assert.equal(pkg.license, 'Apache-2.0');
   assert.equal(pkg.bin.figurehead, 'src/cli/bin.js');
   assert.ok(pkg.files.includes('src'));
   assert.ok(!pkg.files.includes('test'));
@@ -51,8 +51,9 @@ test('action.yml: author and branding', () => {
   assert.ok(a.description.length <= 125);
 });
 
-test('LICENSE is MIT with the right holder', () => {
-  assert.match(read('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Athul Iyju Jacob\n/);
+test('LICENSE is Apache 2.0 and NOTICE names the holder', () => {
+  assert.match(read('LICENSE'), /Apache License\s+Version 2\.0, January 2004/);
+  assert.match(read('NOTICE'), /^Copyright 2026 Athul Iyju Jacob$/m);
 });
 
 test('docs: no em dashes and generated files are current', () => {

@@ -3,7 +3,7 @@
 # figurehead
 
 <!-- figurehead:badges -->
-[![CI](https://github.com/aijacob/figurehead/actions/workflows/ci.yml/badge.svg)](https://github.com/aijacob/figurehead/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/figurehead)](https://www.npmjs.com/package/figurehead) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-figurehead--launch--audit-blue?logo=github)](https://github.com/marketplace/actions/figurehead-launch-audit) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/aijacob/figurehead/actions/workflows/ci.yml/badge.svg)](https://github.com/aijacob/figurehead/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/figurehead)](https://www.npmjs.com/package/figurehead) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-figurehead--launch--audit-blue?logo=github)](https://github.com/marketplace/actions/figurehead-launch-audit) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
 <!-- /figurehead:badges -->
 
 Make your repo look ready before anyone sees it. figurehead audits a GitHub repo for launch readiness, scores it, and creates the missing pieces.
@@ -366,4 +366,10 @@ The code is plain ESM JavaScript with JSDoc types, so there is no build step. Th
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Made by Athul Iyju Jacob ([aijacob@oldport.ae](mailto:aijacob@oldport.ae)).
+Apache 2.0. See [LICENSE](LICENSE). Made by Athul Iyju Jacob ([aijacob@oldport.ae](mailto:aijacob@oldport.ae)).
+
+**Using figurehead in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/figurehead/blob/main/NOTICE) file with it, as the license asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with figurehead](https://img.shields.io/badge/made_with-figurehead-blue)](https://github.com/aijacob/figurehead)
+```

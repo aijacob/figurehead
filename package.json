@@ -24,7 +24,7 @@
     "type": "git",
     "url": "git+https://github.com/aijacob/figurehead.git"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Athul Iyju Jacob <aijacob@oldport.ae>",
   "type": "module",
   "bin": {
@@ -39,6 +39,7 @@
     "schema",
     "README.md",
     "LICENSE",
+    "NOTICE",
     "CHANGELOG.md"
   ],
   "engines": {
